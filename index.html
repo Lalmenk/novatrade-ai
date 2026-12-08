@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0b1220"><title>NovaTrade AI</title>
+  <link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+  <header class="topbar"><div class="brand"><span class="logo">N</span><div><strong>NOVATRADE AI</strong><small>OTC SIGNAL INTELLIGENCE</small></div></div><span class="status"><i></i> LOCAL DEMO</span></header>
+  <main>
+    <section class="intro"><div><p class="eyebrow">QUOTEX · MANUAL SIGNALS</p><h1>Market intelligence,<br><em>without the guesswork.</em></h1><p class="muted">Analyse candle data and review transparent UP/DOWN setups. No broker login or trade execution.</p></div><div class="scan-icon">✦</div></section>
+    <section class="panel controls"><div class="panel-head"><div><p class="eyebrow">MARKET SCANNER</p><h2>Choose your OTC pair</h2></div><span class="pill">M1 analysis</span></div>
+      <label for="pair">ASSET</label><select id="pair"><option>USDINR_otc</option><option>EURUSD_otc</option><option>GBPUSD_otc</option><option>USDJPY_otc</option><option>AUDUSD_otc</option><option>USDCAD_otc</option></select>
+      <div class="button-row"><button id="demoBtn" class="secondary">Load demo candles</button><label class="upload secondary" for="csvFile">Import OHLC CSV</label><input id="csvFile" type="file" accept=".csv,text/csv"></div>
+      <button id="signalBtn" class="primary">ANALYSE MARKET <span>→</span></button>
+      <p class="hint">Demo candles are synthetic and do not represent live Quotex prices.</p>
+    </section>
+    <section class="grid">
+      <article class="panel signal-panel"><p class="eyebrow">LATEST ANALYSIS</p><div id="direction" class="direction neutral">WAIT</div><p id="signalText" class="muted">Load candle data, then analyse the market.</p><div class="confidence"><div><span>SETUP SCORE</span><strong id="score">—</strong></div><div class="meter"><span id="meterFill"></span></div></div><div class="meta"><span>PAIR <b id="pairLabel">USDINR_otc</b></span><span>EXPIRY <b>1 candle</b></span></div></article>
+      <article class="panel"><p class="eyebrow">INDICATOR SNAPSHOT</p><div class="metric"><span>RSI (14)</span><b id="rsi">—</b></div><div class="metric"><span>EMA (9 / 21)</span><b id="ema">—</b></div><div class="metric"><span>MACD</span><b id="macd">—</b></div><div class="metric"><span>CANDLES LOADED</span><b id="count">0</b></div><div class="metric"><span>DATA SOURCE</span><b id="source">None</b></div></article>
+    </section>
+    <section class="panel history"><div class="panel-head"><div><p class="eyebrow">SIGNAL JOURNAL</p><h2>Analysis history</h2></div><button id="clearBtn" class="text-btn">Clear</button></div><div id="historyList" class="empty">No analyses yet.</div></section>
+    <section class="warning"><strong>Risk notice</strong><p>Signals are experimental analysis, not financial advice or guaranteed outcomes. OTC quotes are broker-specific. Test with historical data and a demo account; never risk money you cannot afford to lose.</p></section>
+  </main>
+  <footer>NovaTrade AI · Prototype v0.1 · No trade execution</footer>
+  <script src="src/engine.js"></script><script src="src/app.js"></script>
+</body></html>
